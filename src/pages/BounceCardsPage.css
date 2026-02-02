@@ -1,0 +1,223 @@
+.bounce-cards-page {
+  min-height: 100vh;
+  width: 100vw;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-image: url('/BounceCardsBG.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  padding: 2rem;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Dark overlay for better content visibility */
+.bounce-cards-page::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.2);
+  z-index: 1;
+}
+
+/* Confetti container */
+.confetti-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.confetti {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  top: -10px;
+  animation: fall linear infinite;
+  border-radius: 50%;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(100vh) rotate(360deg);
+  }
+}
+
+/* Ensure content is above confetti */
+.back-button,
+.page-header,
+.bounce-cards-wrapper,
+.page-footer {
+  position: relative;
+  z-index: 3;
+}
+
+.back-button {
+  position: fixed;
+  top: 2rem;
+  left: 2rem;
+  padding: 0.75rem 1.5rem;
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50px;
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.back-button .arrow {
+  display: inline-block;
+}
+
+.back-button .button-text {
+  display: inline-block;
+}
+
+.back-button:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: translateX(-5px);
+}
+
+.page-header {
+  text-align: center;
+  margin-bottom: 3rem;
+  color: #ffffff;
+}
+
+.page-header h1 {
+  font-size: 3rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.page-subtitle {
+  font-size: 1.3rem;
+  opacity: 0.9;
+  font-weight: 300;
+}
+
+.bounce-cards-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 2rem 0;
+}
+
+.page-footer {
+  margin-top: 3rem;
+  text-align: center;
+}
+
+.footer-text {
+  color: #ffffff;
+  font-size: 1.2rem;
+  opacity: 0.8;
+  font-style: italic;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 768px) {
+  .bounce-cards-page {
+    height: 100vh;
+    max-height: 100vh;
+    padding: 1rem;
+    background-attachment: scroll;
+  }
+
+  .confetti {
+    width: 8px;
+    height: 8px;
+  }
+
+  .back-button {
+    top: auto;
+    bottom: 1rem;
+    left: 1rem;
+    padding: 0.75rem;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    justify-content: center;
+    font-size: 1.2rem;
+  }
+
+  .back-button .button-text {
+    display: none;
+  }
+
+  .page-header {
+    margin-bottom: 1rem;
+  }
+
+  .page-header h1 {
+    font-size: 1.8rem;
+  }
+
+  .page-subtitle {
+    font-size: 0.95rem;
+  }
+
+  .bounce-cards-wrapper {
+    transform: scale(1);
+    margin: 0.5rem 0;
+  }
+
+  .footer-text {
+    font-size: 0.95rem;
+  }
+
+  .bounceCardsContainer .card {
+    width: 200px !important;
+    height: 200px !important;
+  }
+
+  .bounceCardsContainer .card .image,
+  .bounceCardsContainer .card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .page-header {
+    margin-bottom: 0.5rem;
+  }
+
+  .page-header h1 {
+    font-size: 1.5rem;
+  }
+
+  .page-subtitle {
+    font-size: 0.9rem;
+  }
+
+  .bounce-cards-wrapper {
+    margin: 0.25rem 0;
+  }
+
+  .page-footer {
+    margin-top: 0.5rem;
+  }
+
+  .footer-text {
+    font-size: 0.9rem;
+  }
+}
